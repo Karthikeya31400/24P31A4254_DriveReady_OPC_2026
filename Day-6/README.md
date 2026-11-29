@@ -13,8 +13,26 @@ Day 6 advances agent architecture from a single monolithic agent to a modular, m
 
 ## Tasks Covered
 
-### Task 1: Environment & Foundational LLM Setup
-* **Implementation:** Configured Google Gemini (`gemini-3.5-flash-lite`) via `ChatGoogleGenerativeAI` with a low sampling temperature (`temperature=0.2`) and automatic retries (`max_retries=3`) for deterministic routing.
+### Task 1: Draw First (Workflow Blueprint & Decision Diamond)
+- **Implementation:** Sketched the multi-agent routing workflow before coding, marking every routing decision as a diamond (`<>`) and mapping each node from `START` to `END`:
+  ```text
+                         [ START ]
+                             │
+                             ▼
+                      [  classify  ]
+                             │
+                             ▼
+                     ◇ route(intent) ◇
+               ┌─────────────┼─────────────┐
+               │ "booking"   │ "faq"       │ "other"
+               ▼             ▼             ▼
+        [ booking_node ] [ faq_node ] [ other_node ]
+               │             │             │
+               └─────────────┼─────────────┘
+                             │
+                             ▼
+                          [ END ]
+  ```
 
 ### Task 2: Shared Graph State & Structured Intent Classifier
 * **Shared State (`KLGState` TypedDict):**
