@@ -43,12 +43,20 @@ The program guides engineers from foundational LLM mechanics (temperature, promp
 │   ├── README.md                  # Comprehensive documentation for Day 6
 │   └── task.py                    # Implementation: Multi-agent routing with LangGraph, specialized sub-agents & streaming
 │
-└── Day-7/
-    ├── README.md                  # Comprehensive documentation for Day 7
-    ├── app.py                     # Interactive CLI runner & HITL interrupt/resume loop
-    ├── graph.py                   # LangGraph HITL approval workflow & InMemorySaver checkpointer
-    ├── schemas.py                 # Pydantic KLGInquiry hand-off schema & KLGState TypedDict
-    └── tools.py                   # LLM configuration, KLG_TIERS pricing & CSV persistence
+├── Day-7/
+│   ├── README.md                  # Comprehensive documentation for Day 7
+│   ├── app.py                     # Interactive CLI runner & HITL interrupt/resume loop
+│   ├── graph.py                   # LangGraph HITL approval workflow & InMemorySaver checkpointer
+│   ├── schemas.py                 # Pydantic KLGInquiry hand-off schema & KLGState TypedDict
+│   └── tools.py                   # LLM configuration, KLG_TIERS pricing & CSV persistence
+│
+└── Day-8/
+    ├── README.md                  # Comprehensive documentation for Day 8
+    ├── ROLE_CARDS.md              # Explicit role, tool, read/write & guardrail contracts
+    ├── app.py                     # CLI runner, logging setup (team.log) & HITL resume handler
+    ├── team.py                    # Supervisor StateGraph, TeamState & routing edges
+    ├── agents.py                  # Worker nodes, Inquiry schemas & owner_approval
+    └── tools.py                   # Persistent ChromaDB RAG, TIERS pricing & CSV logger
 ```
 
 ---
@@ -64,6 +72,7 @@ The program guides engineers from foundational LLM mechanics (temperature, promp
 | **Day 5** | **RAG, LangGraph Checkpointing & Multi-Session Agents** | • Vector knowledge ingestion with ChromaDB<br>• RAG search tool (`search_klg_kb`)<br>• LangGraph `InMemorySaver` memory checkpointing<br>• Multi-tenant session isolation (Karthikeya vs Sravani)<br>• Full regression sign-off suite | [`Day-5/task.py`](Day-5/task.py) | [**Day-5 Documentation**](Day-5/README.md) |
 | **Day 6** | **Multi-Agent Routing & Graph Streaming** | • Workflow blueprint & decision diamond design<br>• Intent classification node (`Intent` schema)<br>• Specialized sub-agents (`faq_agent` & `booking_agent`)<br>• LangGraph `StateGraph` with conditional routing<br>• Streaming multi-scenario trace evaluation | [`Day-6/task.py`](Day-6/task.py) | [**Day-6 Documentation**](Day-6/README.md) |
 | **Day 7** | **HITL Approval, Role-Split Graph & Local CLI** | • Modular Python codebase (`app.py`, `graph.py`, `schemas.py`, `tools.py`)<br>• `.env` & `.gitignore` secrets hygiene<br>• Role split (`intake_support` vs `opc_operations`)<br>• Typed Pydantic hand-off schema (`KLGInquiry`)<br>• LangGraph `interrupt()` & `Command(resume=...)` founder approval<br>• Approved CSV persistence (`data/klg_inquiries.csv`) & `interrupt()` side-effect testing | [`Day-7/app.py`](Day-7/app.py) | [**Day-7 Documentation**](Day-7/README.md) |
+| **Day 8** | **Supervisor Multi-Agent Team & Persistent RAG** | • Explicit role contracts (`ROLE_CARDS.md`) for 3 team roles<br>• Persistent ChromaDB FAQ store (`data/chroma`) & domain tools<br>• Supervisor `StateGraph` (`supervisor` + `Decision` router)<br>• Hybrid deterministic termination & `recursion_limit: 15` safeguards<br>• Dual logging (`team.log`), HITL receipts & forced-loop verification | [`Day-8/app.py`](Day-8/app.py) | [**Day-8 Documentation**](Day-8/README.md) |
 
 ---
 
@@ -130,18 +139,18 @@ Throughout this training program, tasks apply real-world enterprise engineering 
 ## 🚀 Running the Tasks
 
 1. **Local CLI Execution:**
-   Navigate into a day folder and run its entrypoint (`task.py` for Days 1–6, or `app.py` for Day 7):
+   Navigate into a day folder and run its entrypoint (`task.py` for Days 1–6, or `app.py` for Days 7–8):
    ```bash
    # Days 1–6
    cd Day-1
    python task.py
 
-   # Day 7 (Human-in-the-Loop CLI)
-   cd Day-7
+   # Days 7–8 (HITL & Supervisor Multi-Agent CLI)
+   cd Day-8
    python app.py
    ```
 2. **Interactive / Cloud Execution:**
-   Upload or run the respective `task.py` file (or the Day 7 module files) in Google Colab or your preferred Python IDE. Ensure your `GEMINI_API_KEY` secret or `.env` environment variable is configured.
+   Upload or run the respective `task.py` file (or the modular Day 7–8 Python files) in Google Colab or your preferred Python IDE. Ensure your `GEMINI_API_KEY` secret or `.env` environment variable is configured.
 
 ---
 
